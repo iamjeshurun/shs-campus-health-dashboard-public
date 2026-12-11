@@ -1,0 +1,207 @@
+{
+  "cell": {
+    "differencing": [
+      "2025-01 changed by 3"
+    ],
+    "release1": {
+      "2025-01": 40,
+      "2025-02": 37,
+      "2025-03": 52
+    },
+    "release2": {
+      "2025-01": 43,
+      "2025-02": 37,
+      "2025-03": 61
+    },
+    "stale_months": [],
+    "status": [
+      {
+        "case": "one small cell (8/6/2)",
+        "findings": [
+          "No Show recoverable as 2"
+        ],
+        "published": {
+          "Canceled": 6,
+          "Completed": 8,
+          "No Show": null,
+          "suppressed": [
+            "No Show"
+          ],
+          "total": 16
+        }
+      },
+      {
+        "case": "two small cells (9/3/2)",
+        "findings": [],
+        "published": {
+          "Canceled": null,
+          "Completed": 9,
+          "No Show": null,
+          "suppressed": [
+            "Canceled",
+            "No Show"
+          ],
+          "total": 14
+        }
+      },
+      {
+        "case": "no small cells (40/12/7)",
+        "findings": [],
+        "published": {
+          "Canceled": 12,
+          "Completed": 40,
+          "No Show": 7,
+          "suppressed": [],
+          "total": 59
+        }
+      },
+      {
+        "case": "true zero (20/6/0)",
+        "findings": [],
+        "published": {
+          "Canceled": 6,
+          "Completed": 20,
+          "No Show": null,
+          "suppressed": [],
+          "total": 26
+        }
+      }
+    ]
+  },
+  "complement": {
+    "differencing": [
+      "2025-01 changed by 3"
+    ],
+    "release1": {
+      "2025-01": 40,
+      "2025-02": 37,
+      "2025-03": 52
+    },
+    "release2": {
+      "2025-01": 43,
+      "2025-02": 37,
+      "2025-03": 61
+    },
+    "stale_months": [],
+    "status": [
+      {
+        "case": "one small cell (8/6/2)",
+        "findings": [],
+        "published": {
+          "Canceled": null,
+          "Completed": 8,
+          "No Show": null,
+          "suppressed": [
+            "Canceled",
+            "No Show"
+          ],
+          "total": 16
+        }
+      },
+      {
+        "case": "two small cells (9/3/2)",
+        "findings": [],
+        "published": {
+          "Canceled": null,
+          "Completed": 9,
+          "No Show": null,
+          "suppressed": [
+            "Canceled",
+            "No Show"
+          ],
+          "total": 14
+        }
+      },
+      {
+        "case": "no small cells (40/12/7)",
+        "findings": [],
+        "published": {
+          "Canceled": 12,
+          "Completed": 40,
+          "No Show": 7,
+          "suppressed": [],
+          "total": 59
+        }
+      },
+      {
+        "case": "true zero (20/6/0)",
+        "findings": [],
+        "published": {
+          "Canceled": 6,
+          "Completed": 20,
+          "No Show": null,
+          "suppressed": [],
+          "total": 26
+        }
+      }
+    ]
+  },
+  "frozen": {
+    "differencing": [],
+    "release1": {
+      "2025-01": 40,
+      "2025-02": 37,
+      "2025-03": 52
+    },
+    "release2": {
+      "2025-01": 40,
+      "2025-02": 37,
+      "2025-03": 61
+    },
+    "stale_months": [
+      "2025-01"
+    ],
+    "status": [
+      {
+        "case": "one small cell (8/6/2)",
+        "findings": [],
+        "published": {
+          "Canceled": null,
+          "Completed": 8,
+          "No Show": null,
+          "suppressed": [
+            "Canceled",
+            "No Show"
+          ],
+          "total": 16
+        }
+      },
+      {
+        "case": "two small cells (9/3/2)",
+        "findings": [],
+        "published": {
+          "Canceled": null,
+          "Completed": 9,
+          "No Show": null,
+          "suppressed": [
+            "Canceled",
+            "No Show"
+          ],
+          "total": 14
+        }
+      },
+      {
+        "case": "no small cells (40/12/7)",
+        "findings": [],
+        "published": {
+          "Canceled": 12,
+          "Completed": 40,
+          "No Show": 7,
+          "suppressed": [],
+          "total": 59
+        }
+      },
+      {
+        "case": "true zero (20/6/0)",
+        "findings": [],
+        "published": {
+          "Canceled": 6,
+          "Completed": 20,
+          "No Show": null,
+          "suppressed": [],
+          "total": 26
+        }
+      }
+    ]
+  }
+}
