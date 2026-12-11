@@ -35,6 +35,9 @@ RAW_DIR = ROOT / "data" / "raw"
 OUT_DIR = ROOT / "data" / "processed"
 
 K_THRESHOLD = 5  # k-anonymity: any cell with count < 5 is suppressed
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from disclosure import K as _DISCLOSURE_K, suppress_row  # noqa: E402
+assert _DISCLOSURE_K == K_THRESHOLD
 
 
 def build_timestamp() -> str:
@@ -403,12 +406,14 @@ def build_status_by_year(s: Sources) -> list[dict]:
     out = []
     for yr in sorted(per_year.keys()):
         d = per_year[yr]
-        d["total"] = d["Completed"] + d["Canceled"] + d["No Show"]
-        # Apply k-anonymity to per-year status cells
-        d["Completed"] = suppress(d["Completed"]) or 0
-        d["Canceled"] = suppress(d["Canceled"]) or 0
-        d["No Show"] = suppress(d["No Show"]) or 0
-        out.append({"year": yr, **d})
+        # Apply k-anonymity with complementary suppression: the exact total is published, so a lone
+        # suppressed cell could be recovered as total minus the others (e.g. 8/6/2 of 16 -> 2).
+        # If exactly one cell is small, the smallest remaining cell is suppressed too.
+        pub = suppress_row(d, "complement")
+        row = {"year": yr, "total": pub["total"], "suppressed": pub["suppressed"]}
+        for c in ("Completed", "Canceled", "No Show"):
+            row[c] = pub[c] if pub[c] is not None else 0  # 0 on the chart; "suppressed" says which
+        out.append(row)
     return out
 
 
@@ -599,11 +604,13 @@ def build_summary(s: Sources, monthly: list[dict], status: list[dict]) -> dict:
     noshow_rate_2023 = 0.0
     if latest_year:
         for d in status:
+            # A rate over a suppressed cell would reveal it (rate x total), so it is withheld.
+            hidden = set(d.get("suppressed", []))
             if d["year"] == latest_year and d["total"]:
-                completion_rate = round(d["Completed"] / d["total"] * 100, 1)
-                noshow_rate = round(d["No Show"] / d["total"] * 100, 1)
+                completion_rate = None if "Completed" in hidden else round(d["Completed"] / d["total"] * 100, 1)
+                noshow_rate = None if "No Show" in hidden else round(d["No Show"] / d["total"] * 100, 1)
             if d["year"] == "2023" and d["total"]:
-                noshow_rate_2023 = round(d["No Show"] / d["total"] * 100, 1)
+                noshow_rate_2023 = None if "No Show" in hidden else round(d["No Show"] / d["total"] * 100, 1)
 
     # New patient growth: count "NEW PATIENT" visit types between years.
     # Compare 2023 (full year) to 2024 (full year). 2025 is partial so we exclude it.
